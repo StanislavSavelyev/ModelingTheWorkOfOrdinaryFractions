@@ -21,6 +21,13 @@
             {
                 Console.WriteLine($"{Numerator}/{Denominator}");
             }
+
+            public Fraction Sum(Fraction otherFraction)
+            {
+                int commonDenominator = Denominator * otherFraction.Denominator;
+                int commonNumerator = Numerator * otherFraction.Denominator + otherFraction.Numerator * Denominator;
+                return new Fraction(commonNumerator, commonDenominator);
+            }
         }
 
         static void Main(string[] args)
@@ -29,6 +36,9 @@
             fraction1.PrintFraction();
             var fraction2 = new Fraction(1, 3);
             fraction2.PrintFraction();
+
+            var result = fraction1.Sum(fraction2);
+            result.PrintFraction();
         }
     }
 }
