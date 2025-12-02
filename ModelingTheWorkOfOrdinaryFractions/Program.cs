@@ -17,6 +17,11 @@
                 Numerator = numerator;
                 Denominator = denominator;
             }
+            public Fraction(int numerator)
+            {
+                Numerator = numerator;
+                Denominator = 1;
+            }
             public void PrintFraction()
             {
                 Console.WriteLine($"{Numerator}/{Denominator}");
