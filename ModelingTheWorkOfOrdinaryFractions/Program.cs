@@ -17,10 +17,18 @@
                 Numerator = numerator;
                 Denominator = denominator;
             }
+            public void PrintFraction()
+            {
+                Console.WriteLine($"{Numerator}/{Denominator}");
+            }
         }
 
         static void Main(string[] args)
         {
+            var fraction1 = new Fraction(1, 2);
+            fraction1.PrintFraction();
+            var fraction2 = new Fraction(1, 3);
+            fraction2.PrintFraction();
         }
     }
 }
