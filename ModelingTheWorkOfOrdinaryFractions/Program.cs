@@ -39,6 +39,10 @@
             {
                 return new Fraction(Numerator * otherFraction.Numerator, Denominator * otherFraction.Denominator);
             }
+            public Fraction Divide(Fraction otherFraction)
+            {
+                return new Fraction(Numerator * otherFraction.Denominator, Denominator * otherFraction.Numerator);
+            }
         }
 
         static void Main(string[] args)
@@ -51,7 +55,13 @@
             var result = fraction1.Sum(fraction2);
             result.PrintFraction();
 
+            result = fraction1.Difference(fraction2);
+            result.PrintFraction();
+
             result = fraction1.Multiply(fraction2);
+            result.PrintFraction();
+
+            result = fraction1.Divide(fraction2);
             result.PrintFraction();
         }
     }
