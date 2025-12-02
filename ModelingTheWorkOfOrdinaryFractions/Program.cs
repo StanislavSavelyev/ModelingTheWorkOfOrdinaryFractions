@@ -28,6 +28,17 @@
                 int commonNumerator = Numerator * otherFraction.Denominator + otherFraction.Numerator * Denominator;
                 return new Fraction(commonNumerator, commonDenominator);
             }
+
+            public Fraction Difference(Fraction otherFraction)
+            {
+                int commonDenominator = Denominator * otherFraction.Denominator;
+                int commonNumerator = Numerator * otherFraction.Denominator - otherFraction.Numerator * Denominator;
+                return new Fraction(commonNumerator, commonDenominator);
+            }
+            public Fraction Multiply(Fraction otherFraction)
+            {
+                return new Fraction(Numerator * otherFraction.Numerator, Denominator * otherFraction.Denominator);
+            }
         }
 
         static void Main(string[] args)
@@ -38,6 +49,9 @@
             fraction2.PrintFraction();
 
             var result = fraction1.Sum(fraction2);
+            result.PrintFraction();
+
+            result = fraction1.Multiply(fraction2);
             result.PrintFraction();
         }
     }
