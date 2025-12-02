@@ -43,6 +43,35 @@
             {
                 return new Fraction(Numerator * otherFraction.Denominator, Denominator * otherFraction.Numerator);
             }
+
+            public Fraction Sum(int number)
+            {
+                Fraction otherFraction = new Fraction(number, 1);
+
+                Fraction result = Sum(otherFraction);
+                return result;
+            }
+            public Fraction Difference(int number)
+            {
+                Fraction otherFraction = new Fraction(number, 1);
+
+                Fraction result = Difference(otherFraction);
+                return result;
+            }
+            public Fraction Multiply(int number)
+            {
+                Fraction otherFraction = new Fraction(number, 1);
+
+                Fraction result = Multiply(otherFraction);
+                return result;
+            }
+            public Fraction Divide(int number)
+            {
+                Fraction otherFraction = new Fraction(number, 1);
+
+                Fraction result = Divide(otherFraction);
+                return result;
+            }
         }
 
         static void Main(string[] args)
@@ -62,6 +91,18 @@
             result.PrintFraction();
 
             result = fraction1.Divide(fraction2);
+            result.PrintFraction();
+
+            result = fraction1.Sum(1);
+            result.PrintFraction(); 
+
+            result = fraction1.Difference(1);
+            result.PrintFraction();
+
+            result = fraction1.Multiply(2);
+            result.PrintFraction();
+
+            result = fraction1.Divide(2);
             result.PrintFraction();
         }
     }
