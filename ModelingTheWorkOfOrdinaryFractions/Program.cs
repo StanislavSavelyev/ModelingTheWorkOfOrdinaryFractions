@@ -24,7 +24,19 @@
             }
             public void PrintFraction()
             {
-                Console.WriteLine($"{Numerator}/{Denominator}");
+                if (Numerator > Denominator)
+                {
+                    Console.WriteLine(Numerator / Denominator);
+                }
+                else if (Denominator > Numerator) 
+                {
+                    while (Numerator % 2 == 0 && Denominator % 2 == 0)
+                    {
+                        Numerator /= 2;
+                        Denominator /= 2;
+                    }
+                    Console.WriteLine($"{Numerator}/{Denominator}");
+                }
             }
 
             public Fraction Sum(Fraction otherFraction)
@@ -81,9 +93,9 @@
 
         static void Main(string[] args)
         {
-            var fraction1 = new Fraction(1, 2);
+            var fraction1 = new Fraction(8, 2);
             fraction1.PrintFraction();
-            var fraction2 = new Fraction(1, 3);
+            var fraction2 = new Fraction(4, 8);
             fraction2.PrintFraction();
 
             var result = fraction1.Sum(fraction2);
